@@ -1,0 +1,62 @@
+isli_version: "2.0"
+id: "cndp-compliance-checklist"
+name: "CNDP Compliance Checklist"
+description: "Data protection compliance assistant for Morocco's Law 09-08 and CNDP guidelines"
+version: "1.0.0"
+author: "Antigravity"
+category: "compliance"
+runtime:
+  port: 8000
+  build:
+    context: "."
+    dockerfile: "Dockerfile"
+auth:
+  type: "internal_jwt"
+tools:
+  - name: "get_compliance_checklist"
+    description: "Get the complete CNDP compliance checklist categories and questions for self-assessment."
+    endpoint: "get-checklist"
+    method: "POST"
+    parameters:
+      type: "object"
+      properties: {}
+  - name: "evaluate_compliance"
+    description: "Evaluate a company's data processing activities against Morocco's Law 09-08 compliance requirements."
+    endpoint: "evaluate"
+    method: "POST"
+    parameters:
+      type: "object"
+      properties:
+        processing_details:
+          type: "object"
+          properties:
+            processes_sensitive_data:
+              type: "boolean"
+              description: "Does the organization process sensitive data (health, biometrics, judicial data, national identity card numbers)?"
+            transfers_data_abroad:
+              type: "boolean"
+              description: "Does the organization transfer personal data outside Morocco?"
+            processes_state_security:
+              type: "boolean"
+              description: "Does the processing relate to state security, defense, public safety, or crime prevention?"
+            has_implemented_security_policy:
+              type: "boolean"
+              description: "Are standard technical and organizational security measures (encryption, access controls, backups) implemented?"
+            informed_data_subjects:
+              type: "boolean"
+              description: "Are data subjects informed of their rights and has their explicit consent been obtained?"
+            has_dpo:
+              type: "boolean"
+              description: "Has a Data Protection Officer (DPO) or internal compliance point of contact been appointed?"
+          required: ["processes_sensitive_data", "transfers_data_abroad", "informed_data_subjects", "has_implemented_security_policy"]
+  - name: "search_cndp_rules"
+    description: "Search specific legal articles of Morocco's Law 09-08 and CNDP guidelines."
+    endpoint: "search-rules"
+    method: "POST"
+    parameters:
+      type: "object"
+      properties:
+        query:
+          type: "string"
+          description: "Search query or keyword (e.g., 'prior authorization', 'consent', 'transfer', 'biometrics', 'rights')"
+      required: ["query"]
